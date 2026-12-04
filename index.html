@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fraser Simpson</title>
+<meta name="description" content="Fraser Simpson. Interested in how ideas become culture. From Oxford, living in Zurich.">
+<meta property="og:title" content="Fraser Simpson">
+<meta property="og:description" content="Interested in how ideas become culture.">
+<meta name="theme-color" content="#F4F2EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif&display=swap">
+<style>
+:root {
+  --paper: #F4F2EE;
+  --ink: #3B3F7A;
+  --ink-soft: color-mix(in srgb, var(--ink) 62%, var(--paper));
+  --rule: color-mix(in srgb, var(--ink) 18%, var(--paper));
+  --strip: 72px;             /* desktop strip width */
+  --strip-ratio: 0.05625;    /* same share of the screen on phones (72 / 1280) */
+  --crop: 86%;               /* horizontal position of the painting */
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--mono); font-size: 15px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.strip { position: fixed; top: 0; bottom: 0; left: 0; width: var(--strip); overflow: hidden; border-right: 1px solid var(--ink); }
+.strip img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: var(--crop) 50%; }
+
+.page {
+  margin-left: var(--strip); min-height: 100vh;
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding-block: 2.25rem 1.75rem;
+  padding-left: max(16px, 2.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, 2.5rem, env(safe-area-inset-right, 0px));
+}
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
+nav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .2rem .7rem; }
+nav li { display: flex; gap: .7rem; }
+nav li + li::before { content: "/"; color: var(--rule); }
+nav a { text-decoration: none; padding-bottom: 1px; border-bottom: 1px solid transparent; transition: border-color .2s; }
+nav a:hover { border-bottom-color: var(--ink); }
+nav a[aria-current="page"] { color: var(--ink-soft); }
+.wordmark { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: .9; letter-spacing: -.01em; margin: .4rem 0 0; text-decoration: none; }
+
+main { max-width: 36rem; margin-top: clamp(3rem, 12vh, 7rem); margin-left: clamp(0rem, 3vw, 2.5rem); }
+main p { margin: 0 0 1rem; }
+main h2 { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.1; margin: 0 0 1.5rem; }
+.soft { color: var(--ink-soft); }
+.sign-off { margin-top: 2.5rem; }
+.view[hidden] { display: none !important; }
+
+footer { margin-top: 4rem; display: flex; flex-direction: column; gap: .9rem; }
+.icons { display: flex; gap: .9rem; }
+.icons a { display: inline-flex; opacity: .8; transition: opacity .2s, transform .2s; }
+.icons a:hover { opacity: 1; transform: translateY(-1px); }
+.icons svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.legal { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+
+@media (max-width: 720px) {
+  :root { --strip: max(20px, calc(var(--strip-ratio) * 100vw)); }
+  .page { padding-block: 1.5rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  header { flex-direction: column-reverse; gap: 1rem; }
+  main { margin-top: 2.5rem; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<aside class="strip" aria-hidden="true"><img src="water-lilies.jpg" alt=""></aside>
+
+<div class="page">
+  <header>
+    <nav aria-label="Main">
+      <ol>
+        <li><a href="#me" data-view="me">Me</a></li>
+        <li><a href="#writing" data-view="writing">Writing</a></li>
+        <li><a href="#bookshelf" data-view="bookshelf">Bookshelf</a></li>
+        <li><a href="#curiosities" data-view="curiosities">Curiosities</a></li>
+      </ol>
+    </nav>
+    <a class="wordmark" href="#me">Fraser</a>
+  </header>
+
+  <main>
+    <section class="view" id="view-me">
+      <p>I’m interested in how ideas become culture.</p>
+      <p class="soft">Ideas need patrons: academia, product, capital. The ones that take hold become the stories we live inside.</p>
+      <p class="soft">I’m from Oxford. I live in Zurich.</p>
+      <p class="sign-off">My inbox is always open to anyone working on something interesting.</p>
+    </section>
+    <section class="view" id="view-writing" hidden>
+      <h2>Writing</h2>
+      <p class="soft">Coming soon.</p>
+    </section>
+    <section class="view" id="view-bookshelf" hidden>
+      <h2>Bookshelf</h2>
+      <p class="soft">Coming soon.</p>
+    </section>
+    <section class="view" id="view-curiosities" hidden>
+      <h2>Curiosities</h2>
+      <p class="soft">Coming soon.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="icons">
+      <a href="https://www.linkedin.com/in/fraser-simpson" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M8 10.5v6M8 7.6v.2M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6v3.5"/></svg>
+      </a>
+      <a href="mailto:fraser.simps1@gmail.com" aria-label="Email" title="Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+      </a>
+    </div>
+    <div class="legal">© 2026 Fraser · Zurich</div>
+  </footer>
+</div>
+
+<script>
+const VIEWS = ["me", "writing", "bookshelf", "curiosities"];
+function showView() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "me";
+  VIEWS.forEach(n => { document.getElementById("view-" + n).hidden = n !== v; });
+  document.querySelectorAll("nav a").forEach(a => {
+    if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
+addEventListener("hashchange", showView);
+showView();
+</script>
+</body>
+</html>
