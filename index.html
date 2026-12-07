@@ -35,7 +35,8 @@ a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 .strip { position: fixed; top: 0; bottom: 0; left: 0; width: var(--strip); overflow: hidden; border-right: 1px solid var(--ink); }
-.strip img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: var(--crop) 50%; }
+.strip img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: var(--crop) 50%;
+  transform: scale(1.02); transform-origin: var(--crop) top; } /* 2% zoom trims the canvas edge at the bottom */
 
 .page {
   margin-left: var(--strip); min-height: 100vh;
@@ -50,7 +51,9 @@ nav li { display: flex; gap: .7rem; }
 nav li + li::before { content: "/"; color: var(--rule); }
 nav a { text-decoration: none; padding-bottom: 1px; border-bottom: 1px solid transparent; transition: border-color .2s; }
 nav a:hover { border-bottom-color: var(--ink); }
-nav a[aria-current="page"] { color: var(--ink-soft); }
+nav a { color: var(--ink-soft); }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="page"] { color: var(--ink); font-weight: 500; }
 .wordmark { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: .9; letter-spacing: -.01em; margin: .4rem 0 0; text-decoration: none; }
 
 main { max-width: 36rem; margin-top: clamp(3rem, 12vh, 7rem); margin-left: clamp(0rem, 3vw, 2.5rem); }
@@ -75,7 +78,7 @@ footer { margin-top: 4rem; display: flex; flex-direction: column; gap: .9rem; }
 .tabs button { font: inherit; color: var(--ink-soft); background: none; border: 0; padding: 0; cursor: pointer; }
 .tabs button + button::before { content: "/"; color: var(--rule); margin-right: .7rem; }
 .tabs button:hover { color: var(--ink); }
-.tabs button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.tabs button[aria-pressed="true"] { color: var(--ink); font-weight: 500; }
 .entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .entry { padding: 1.1rem 0 1.15rem; border-bottom: 1px solid var(--rule); display: grid; gap: .3rem; }
 .entry[hidden] { display: none; }
