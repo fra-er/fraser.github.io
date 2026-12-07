@@ -58,6 +58,8 @@ main p { margin: 0 0 1rem; }
 main h2 { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.1; margin: 0 0 1.5rem; }
 .soft { color: var(--ink-soft); }
 .sign-off { margin-top: 2.5rem; }
+/* Me page: every paragraph wraps at the same measure, set by "…working on something" (54 characters of the mono) */
+#view-me p { max-width: calc(54ch + 2px); }
 .view[hidden] { display: none !important; }
 
 footer { margin-top: 4rem; display: flex; flex-direction: column; gap: .9rem; }
