@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#F4F2EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 :root {
   --paper: #F4F2EE;
@@ -67,6 +67,21 @@ footer { margin-top: 4rem; display: flex; flex-direction: column; gap: .9rem; }
 .icons svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .legal { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 
+
+/* Curiosities: group tabs and entries */
+.tabs { display: flex; flex-wrap: wrap; gap: .2rem .7rem; margin: 0 0 1.25rem; font-size: 13px; }
+.tabs button { font: inherit; color: var(--ink-soft); background: none; border: 0; padding: 0; cursor: pointer; }
+.tabs button + button::before { content: "/"; color: var(--rule); margin-right: .7rem; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.entry { padding: 1.1rem 0 1.15rem; border-bottom: 1px solid var(--rule); display: grid; gap: .3rem; }
+.entry[hidden] { display: none; }
+.entry-title { font-family: var(--serif); font-size: 1.45rem; line-height: 1.15; text-decoration: none; justify-self: start; }
+.entry-title:hover, .entry-title:focus-visible { font-style: italic; }
+.entry-meta { font-size: 13px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: .6rem; font-variant-numeric: tabular-nums; }
+.entry-meta span + span::before { content: "\00B7"; margin-right: .6rem; color: var(--rule); }
+
 @media (max-width: 720px) {
   :root { --strip: max(20px, calc(var(--strip-ratio) * 100vw)); }
   .page { padding-block: 1.5rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -95,7 +110,7 @@ footer { margin-top: 4rem; display: flex; flex-direction: column; gap: .9rem; }
   <main>
     <section class="view" id="view-me">
       <p>I’m interested in how ideas become culture.</p>
-      <p class="soft">Every research grant, product roadmap and investment thesis is a bet on an idea. The ones that take hold become the stories we live inside.</p>
+      <p class="soft">Every research grant, product roadmap and investment thesis is a bet on an idea. Some of these become the stories we live inside.</p>
       <p class="soft">I’m from Oxford. I live in Zurich.</p>
       <p class="sign-off">My inbox is always open to anyone working on something interesting.</p>
     </section>
@@ -109,7 +124,24 @@ footer { margin-top: 4rem; display: flex; flex-direction: column; gap: .9rem; }
     </section>
     <section class="view" id="view-curiosities" hidden>
       <h2>Curiosities</h2>
-      <p class="soft">Coming soon.</p>
+      <div class="tabs" role="group" aria-label="Show">
+        <button type="button" data-group="essay" aria-pressed="true">Essays</button>
+      </div>
+      <!-- Entries: sorted by title (ignoring a leading "The", "A" or "An"), then author. Group goes in data-group. -->
+      <ul class="entries">
+        <li class="entry" data-group="essay">
+          <a class="entry-title" href="https://communityofwriters.org/wp-content/uploads/2024/01/The-Carrier-Bag-Theory-of-Fiction.pdf" target="_blank" rel="noopener">The Carrier Bag Theory of Fiction</a>
+          <div class="entry-meta"><span>Ursula K. Le Guin</span><span>1986</span></div>
+        </li>
+        <li class="entry" data-group="essay">
+          <a class="entry-title" href="https://sci-hub.reatk.com/10.1007/978-94-009-4498-5_2" target="_blank" rel="noopener">Some Specific Features of the Medical Way of Thinking</a>
+          <div class="entry-meta"><span>Ludwik Fleck</span><span>1927</span></div>
+        </li>
+        <li class="entry" data-group="essay">
+          <a class="entry-title" href="https://www.sas.upenn.edu/~cavitch/pdf-library/Nagel_Bat.pdf" target="_blank" rel="noopener">What Is It Like to Be a Bat?</a>
+          <div class="entry-meta"><span>Thomas Nagel</span><span>1974</span></div>
+        </li>
+      </ul>
     </section>
   </main>
 
@@ -137,6 +169,11 @@ function showView() {
 }
 addEventListener("hashchange", showView);
 showView();
+
+document.querySelectorAll(".tabs button").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  document.querySelectorAll(".entry").forEach(e => { e.hidden = e.dataset.group !== btn.dataset.group; });
+}));
 </script>
 </body>
 </html>
