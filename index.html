@@ -85,7 +85,8 @@ footer { margin-top: 4rem; display: flex; flex-direction: column; gap: .9rem; }
 .tabs button[aria-pressed="true"] { color: var(--ink); font-weight: 500; }
 .entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .entry { padding: 1.1rem 0 1.15rem; border-bottom: 1px solid var(--rule); display: grid; gap: .3rem; }
-.entry[hidden] { display: none; }
+.panel[hidden] { display: none; }
+.subtitle { color: var(--ink-soft); margin: -.9rem 0 1.5rem; }
 .entry-title { font-family: var(--serif); font-size: 1.45rem; line-height: 1.15; text-decoration: none; justify-self: start; }
 .entry-title { color: color-mix(in srgb, var(--ink) 78%, var(--paper)); transition: color .2s; }
 .entry-title:hover, .entry-title:focus-visible { color: var(--ink-deep); }
@@ -126,32 +127,57 @@ footer { margin-top: 4rem; display: flex; flex-direction: column; gap: .9rem; }
     </section>
     <section class="view" id="view-writing" hidden>
       <h2>Writing</h2>
-      <p class="soft">Coming soon.</p>
+      <div class="tabs" role="group" aria-label="Writing">
+        <button type="button" data-panel="w-essays" aria-pressed="true">Essays</button>
+        <button type="button" data-panel="w-notes" aria-pressed="false">Notes</button>
+      </div>
+      <div class="panel" data-panel="w-essays">
+        <p class="soft">Coming soon.</p>
+      </div>
+      <div class="panel" data-panel="w-notes" hidden>
+        <p class="soft">Coming soon.</p>
+      </div>
     </section>
     <section class="view" id="view-bookshelf" hidden>
       <h2>Bookshelf</h2>
-      <p class="soft">Coming soon.</p>
+      <p class="subtitle">Some books that changed my brain.</p>
+      <div class="tabs" role="group" aria-label="Bookshelf">
+        <button type="button" data-panel="b-essays" aria-pressed="true">Essays</button>
+        <button type="button" data-panel="b-books" aria-pressed="false">Books</button>
+      </div>
+      <div class="panel" data-panel="b-essays">
+        <!-- Entries: sorted by title (ignoring a leading "The", "A" or "An"), then author. -->
+        <ul class="entries">
+          <li class="entry">
+            <a class="entry-title" href="https://communityofwriters.org/wp-content/uploads/2024/01/The-Carrier-Bag-Theory-of-Fiction.pdf" target="_blank" rel="noopener">The Carrier Bag Theory of Fiction</a>
+            <div class="entry-meta"><span>Ursula K. Le Guin</span><span>1986</span></div>
+          </li>
+          <li class="entry">
+            <a class="entry-title" href="https://sci-hub.reatk.com/10.1007/978-94-009-4498-5_2" target="_blank" rel="noopener">Some Specific Features of the Medical Way of Thinking</a>
+            <div class="entry-meta"><span>Ludwik Fleck</span><span>1927</span></div>
+          </li>
+          <li class="entry">
+            <a class="entry-title" href="https://www.sas.upenn.edu/~cavitch/pdf-library/Nagel_Bat.pdf" target="_blank" rel="noopener">What Is It Like to Be a Bat?</a>
+            <div class="entry-meta"><span>Thomas Nagel</span><span>1974</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="panel" data-panel="b-books" hidden>
+        <p class="soft">Coming soon.</p>
+      </div>
     </section>
     <section class="view" id="view-curiosities" hidden>
       <h2>Curiosities</h2>
-      <div class="tabs" role="group" aria-label="Show">
-        <button type="button" data-group="essay" aria-pressed="true">Essays</button>
+      <div class="tabs" role="group" aria-label="Curiosities">
+        <button type="button" data-panel="c-tools" aria-pressed="true">Tools</button>
+        <button type="button" data-panel="c-other" aria-pressed="false">Other</button>
       </div>
-      <!-- Entries: sorted by title (ignoring a leading "The", "A" or "An"), then author. Group goes in data-group. -->
-      <ul class="entries">
-        <li class="entry" data-group="essay">
-          <a class="entry-title" href="https://communityofwriters.org/wp-content/uploads/2024/01/The-Carrier-Bag-Theory-of-Fiction.pdf" target="_blank" rel="noopener">The Carrier Bag Theory of Fiction</a>
-          <div class="entry-meta"><span>Ursula K. Le Guin</span><span>1986</span></div>
-        </li>
-        <li class="entry" data-group="essay">
-          <a class="entry-title" href="https://sci-hub.reatk.com/10.1007/978-94-009-4498-5_2" target="_blank" rel="noopener">Some Specific Features of the Medical Way of Thinking</a>
-          <div class="entry-meta"><span>Ludwik Fleck</span><span>1927</span></div>
-        </li>
-        <li class="entry" data-group="essay">
-          <a class="entry-title" href="https://www.sas.upenn.edu/~cavitch/pdf-library/Nagel_Bat.pdf" target="_blank" rel="noopener">What Is It Like to Be a Bat?</a>
-          <div class="entry-meta"><span>Thomas Nagel</span><span>1974</span></div>
-        </li>
-      </ul>
+      <div class="panel" data-panel="c-tools">
+        <p class="soft">Coming soon.</p>
+      </div>
+      <div class="panel" data-panel="c-other" hidden>
+        <p class="soft">Coming soon.</p>
+      </div>
     </section>
   </main>
 
@@ -195,8 +221,9 @@ document.querySelectorAll("[data-hint]").forEach(a => {
 });
 
 document.querySelectorAll(".tabs button").forEach(btn => btn.addEventListener("click", () => {
-  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-  document.querySelectorAll(".entry").forEach(e => { e.hidden = e.dataset.group !== btn.dataset.group; });
+  const section = btn.closest("section");
+  section.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  section.querySelectorAll(".panel").forEach(p => { p.hidden = p.dataset.panel !== btn.dataset.panel; });
 }));
 </script>
 </body>
