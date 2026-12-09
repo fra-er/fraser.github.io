@@ -57,9 +57,9 @@ nav a > span { grid-area: 1 / 1; }
 nav a:hover, nav a[aria-current="page"] { color: var(--ink); font-weight: 500; }
 .wordmark { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: .9; letter-spacing: -.01em; margin: .4rem 0 0; text-decoration: none; }
 
-main { max-width: 36rem; margin-top: clamp(3rem, 12vh, 7rem); margin-left: clamp(0rem, 3vw, 2.5rem); }
+main { max-width: 36rem; margin-top: clamp(2.25rem, 9vh, 5rem); margin-left: clamp(0rem, 3vw, 2.5rem); }
 main p { margin: 0 0 1rem; }
-main h2 { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.1; margin: 0 0 1.5rem; }
+main h2 { font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1.1; margin: 0 0 1rem; }
 .soft { color: var(--ink-soft); }
 .sign-off { margin-top: 2.5rem; }
 /* Me page: every paragraph wraps at the same measure, set by "…working on something" (54 characters of the mono) */
@@ -78,26 +78,27 @@ footer { margin-top: 4rem; display: flex; flex-direction: column; gap: .9rem; }
 
 
 /* Curiosities: group tabs and entries */
-.tabs { display: flex; flex-wrap: wrap; gap: .2rem .7rem; margin: 0 0 1.25rem; font-size: 13px; }
+.tabs { display: flex; flex-wrap: wrap; gap: .2rem .7rem; margin: 0 0 1rem; font-size: 13px; }
 .tabs button { font: inherit; color: var(--ink-soft); background: none; border: 0; padding: 0; cursor: pointer; }
 .tabs button + button::before { content: "/"; color: var(--rule); margin-right: .7rem; }
 .tabs button:hover { color: var(--ink); }
 .tabs button[aria-pressed="true"] { color: var(--ink); font-weight: 500; }
 .entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.entry { padding: 1.1rem 0 1.15rem; border-bottom: 1px solid var(--rule); display: grid; gap: .3rem; }
+.entry { padding: .7rem 0 .75rem; border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .9rem; row-gap: .15rem; }
 .panel[hidden] { display: none; }
 .label { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 .6rem; }
 /* one divider, midway between the book being read and the rest */
-.entries.reading { padding-bottom: 1.4rem; border-bottom: 1px solid var(--rule); }
-.entries.reading .entry { border-bottom: 0; }
-.entries.reading + .entries { border-top: 0; margin-top: 1.4rem; }
-.now { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin-left: .7rem; vertical-align: .3em; white-space: nowrap; }
+/* the book being read: first in the list, marked by a dot in the margin */
+.entries.reading + .entries { border-top: 0; }
+.entries.reading .entry { position: relative; }
+.entries.reading .entry::before { content: ""; position: absolute; left: -1.1rem; top: 1.25rem; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+.now { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); flex-basis: 100%; white-space: nowrap; }
 span.entry-title { cursor: default; }
 span.entry-title:hover { color: color-mix(in srgb, var(--ink) 78%, var(--paper)); }
-.entry-title { font-family: var(--serif); font-size: 1.45rem; line-height: 1.15; text-decoration: none; justify-self: start; }
+.entry-title { font-family: var(--serif); font-size: 1.25rem; line-height: 1.15; text-decoration: none; }
 .entry-title { color: color-mix(in srgb, var(--ink) 78%, var(--paper)); transition: color .2s; }
 .entry-title:hover, .entry-title:focus-visible { color: var(--ink-deep); }
-.entry-meta { font-size: 13px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: .6rem; font-variant-numeric: tabular-nums; }
+.entry-meta { font-size: 12px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: .6rem; font-variant-numeric: tabular-nums; }
 .entry-meta span + span::before { content: "\00B7"; margin-right: .6rem; color: var(--rule); }
 
 @media (max-width: 720px) {
@@ -105,6 +106,7 @@ span.entry-title:hover { color: color-mix(in srgb, var(--ink) 78%, var(--paper))
   .page { padding-block: 1.5rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   header { flex-direction: column-reverse; gap: 1rem; }
   main { margin-top: 2.5rem; margin-left: 0; }
+  .entries.reading .entry::before { left: -.7rem; width: 5px; height: 5px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -180,8 +182,9 @@ span.entry-title:hover { color: color-mix(in srgb, var(--ink) 78%, var(--paper))
       <div class="panel" data-panel="b-books" hidden>
         <ul class="entries reading">
           <li class="entry">
-            <span class="entry-title">The Rebel <span class="now">Reading</span></span>
+            <span class="entry-title">The Rebel</span>
             <div class="entry-meta"><span>Albert Camus</span><span>1951</span></div>
+            <span class="now">Reading</span>
           </li>
         </ul>
         <!-- Books: sorted by title (ignoring a leading "The", "A" or "An"), then author. No links. -->
