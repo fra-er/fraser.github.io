@@ -93,6 +93,8 @@ footer { margin-top: 4rem; display: flex; flex-direction: column; gap: .9rem; }
 .entries.reading .entry { position: relative; }
 .entries.reading .entry::before { content: ""; position: absolute; left: -1.1rem; top: 1.25rem; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
 .now { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); flex-basis: 100%; white-space: nowrap; }
+/* a list still being added to ends with a soft ellipsis */
+.entries.open::after { content: "\2026"; display: block; font-family: var(--serif); font-size: 1.25rem; color: var(--ink-soft); padding-top: .35rem; }
 span.entry-title { cursor: default; }
 span.entry-title:hover { color: color-mix(in srgb, var(--ink) 78%, var(--paper)); }
 .entry-title { font-family: var(--serif); font-size: 1.25rem; line-height: 1.15; text-decoration: none; }
@@ -188,7 +190,7 @@ span.entry-title:hover { color: color-mix(in srgb, var(--ink) 78%, var(--paper))
           </li>
         </ul>
         <!-- Books: sorted by title (ignoring a leading "The", "A" or "An"), then author. No links. -->
-        <ul class="entries">
+        <ul class="entries open">
           <li class="entry">
             <span class="entry-title">Aliss at the Fire</span>
             <div class="entry-meta"><span>Jon Fosse</span><span>2004</span></div>
